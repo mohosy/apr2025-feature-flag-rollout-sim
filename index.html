@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feature Flag Rollout Sim</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Feature Flag Rollout Sim</h1>
+    <p>Progressive delivery simulator with cohort targeting, guardrails, and automatic rollback.</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <h2>Rollout Policy</h2>
+      <label>Rollout percentage
+        <input id="rollout" type="range" min="1" max="100" value="20" />
+      </label>
+      <label>Traffic per minute
+        <input id="traffic" type="range" min="200" max="5000" value="1400" />
+      </label>
+      <label>Risk score
+        <input id="risk" type="range" min="1" max="100" value="32" />
+      </label>
+      <label>Error budget threshold (%)
+        <input id="threshold" type="range" min="1" max="20" value="6" />
+      </label>
+      <div class="actions">
+        <button id="tick">Run 1 Minute</button>
+        <button id="run20">Run 20 Minutes</button>
+        <button id="promote">Promote +10%</button>
+        <button id="reset">Reset</button>
+      </div>
+      <article class="metrics">
+        <p>State: <strong id="state">Healthy</strong></p>
+        <p>Users exposed: <strong id="exposed">0</strong></p>
+        <p>Error rate: <strong id="err">0%</strong></p>
+        <p>Latency p95: <strong id="p95">0 ms</strong></p>
+      </article>
+    </section>
+
+    <section class="panel timeline">
+      <h2>Rollout Timeline</h2>
+      <canvas id="chart" width="820" height="320"></canvas>
+      <h3>Incident Log</h3>
+      <ul id="log"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
