@@ -10,3 +10,5 @@ A progressive delivery simulation tool that models feature rollout risk and auto
 
 ## Run
 Open `index.html` in your browser.
+
+Review burst seed PR (2026-02-27).
